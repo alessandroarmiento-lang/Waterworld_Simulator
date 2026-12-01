@@ -13,3 +13,5 @@ When Alessandro says he is done for the day / going to sleep / closing the sessi
 4. Run `./deploy/backup_session.sh` (commit/push to GitHub). No Pi unless this project has one.
 
 Do not skip these steps when wrapping up a work day.
+
+At **02:00 local** on the Mac, `deploy/nightly_session_backup.sh` (LaunchAgent) performs backup only — no hour tally. See `session-implicit-close.mdc`.

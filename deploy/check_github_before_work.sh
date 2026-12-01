@@ -11,6 +11,20 @@ mkdir -p "$STAMP_DIR"
 STAMP="${STAMP_DIR}/last-check.stamp"
 MAX_AGE_SEC="${GITHUB_CHECK_MAX_AGE:-45}"
 
+# One-time Mac: nightly session backup LaunchAgent (02:00 local).
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  PLIST="${HOME}/Library/LaunchAgents/com.alessandroarmiento.nightly-session-backup.plist"
+  INSTALLER="${ROOT}/deploy/macos/install-nightly-session-backup.sh"
+  if [[ -x "$INSTALLER" && ! -f "$PLIST" ]]; then
+    mkdir -p "${HOME}/Library/Logs" 2>/dev/null || true
+    if "$INSTALLER" >>"${HOME}/Library/Logs/nightly-session-backup.log" 2>&1; then
+      echo "GITHUB_CHECK: installed nightly session backup LaunchAgent (02:00)"
+    else
+      echo "GITHUB_CHECK: WARN nightly LaunchAgent install failed — see ~/Library/Logs/nightly-session-backup.log"
+    fi
+  fi
+fi
+
 if [[ "$(uname -s)" == "Darwin" && -x "$ROOT/deploy/clone_missing_repos.sh" ]]; then
   "$ROOT/deploy/clone_missing_repos.sh" 2>&1 | tail -n 20 || true
 fi

@@ -1,0 +1,34 @@
+---
+description: Nightly implicit session close — GitHub backup at 02:00 local (Mac)
+alwaysApply: true
+---
+
+# Implicit session close (nightly backup)
+
+Alessandro treats **02:00 local time** (Mac in Europe/Rome) as an implicit end of session for every open Cursor project: work must land on `origin/main`, not only in chat or on disk.
+
+## What this is / is not
+
+| Yes | No |
+|-----|-----|
+| Commit + push + `land_on_main` for dirty repos (same as `deploy/backup_session.sh`) | Cursor closing chat tabs or killing Cloud Agent runs (not controllable from the repo) |
+| Mac LaunchAgent at **02:00** runs `deploy/nightly_session_backup.sh` across home checkouts | Automatic `count_work_hours` at 02:00 (hours still follow `session-end-hours-backup` when he ends the day) |
+
+Inactivity timeout (e.g. 3 h) is **not** implemented here: unreliable across Cloud/Mobile and duplicates the nightly pass. Revisit only if Cursor exposes a supported idle hook.
+
+## Mac
+
+1. **Automatic:** first Mac session after `git pull` runs install via `deploy/check_github_before_work.sh` if the LaunchAgent plist is missing.
+2. **Manual (if needed):** `./deploy/macos/install-nightly-session-backup.sh`
+2. Log: `~/Library/Logs/nightly-session-backup.log`
+3. Requires Mac awake at 02:00 (or backup runs at next wake if using a wake schedule — LaunchAgent does not run while asleep).
+
+## Agent (Mac, Cloud, Mobile)
+
+- After **02:00 Europe/Rome**, on the **first meaningful work** in a repo with a dirty tree: run `./deploy/backup_session.sh` before large edits if last backup might have been before 02:00 (catch-up if the Mac was off).
+- When creating **durable artifacts** (recipes, PDFs, `stampa/`, docs): write them **in the repo** and land on `main`; do not leave outputs only in chat or Downloads.
+- Do **not** wait for Alessandro to say goodnight if the task included “save recipe” or equivalent — push before ending the turn when work is done.
+
+## Relation to other rules
+
+`session-end-hours-backup` still applies when he closes the day explicitly. `github-bus` still requires `land_on_main.sh` after finished work.

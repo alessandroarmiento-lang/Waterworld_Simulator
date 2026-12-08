@@ -42,16 +42,21 @@ cd ~/Brain/second-brain && python3 scripts/intake_form.py set \
 - Only documents he attaches or points to in that chat. Do not browse `documenti di identità` on
   your own.
 - Extract only: cognome, nome, data e luogo di nascita, cittadinanza.
-- Never copy: codice fiscale, document number, expiry-card serials, MRZ, photo, address with house
+- Codice fiscale: allowed only into the local form overlay (see `sensitive-data-guard`, exception of
+  2026-12-08), never anywhere else.
+- Never copy: document number, expiry-card serials, MRZ, photo, address with house
   number. Do not repeat the document text in chat. Never copy the file into a repo.
 - iCloud files that fail with errno 11 are not downloaded: run `brctl download <file>`, wait, retry.
 
-## Sensitive fields (codice fiscale and similar)
+## Codice fiscale and sensitive fields
 
-Template fields with `"sensitive": true` are typed by Alessandro by hand in the form. The agent never
-extracts them from a document, never `set`s them (the command refuses), and never reads them back:
-`personal_facts.py` hides them. They live only in the local overlay (outside git, mode 600) and are
-left out of the inbox note and the sheets. A document that shows a codice fiscale does not change this.
+Fields with `"local_only": true` (codice fiscale of each person) may be filled by the agent from a
+document he attached, with `set`. They stay in the local overlay only: out of git, the inbox note and
+the sheets. `personal_facts.py` shows a placeholder for them; only `private "<label>"` returns the
+value, and it is never repeated in chat.
+
+Fields with `"sensitive": true` (none at the moment) are typed by hand only: `set` refuses them and
+the reader hides them.
 
 ## Cloud Agent / iPhone
 

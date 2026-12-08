@@ -16,6 +16,22 @@ Convention, not yet created by Alessandro:
 
 Never list, open, or read that volume or the image. Never ask for a value that belongs there. For a form that needs one, leave a placeholder; Alessandro fills it in by hand.
 
+## Exception: codice fiscale (approved by Alessandro, 2026-12-08)
+
+Applies to the codice fiscale of Alessandro and his family, and nothing else. IBAN, document numbers,
+passwords, health and bank data stay under the rules above.
+
+- Where it lives: only the local intake-form overlay on the Mac (`~/Brain/index/intake-forms/`, mode 600,
+  outside every repo). Not in git, sheets, catalog, inbox notes, commit messages, or public repos.
+- Agents on the Mac may read it with `personal_facts.py private "<label>"` to fill a form or a
+  practice he asked for, and may extract it from a document he attached or pointed to in that chat
+  and store it with `intake_form.py set`.
+- Never print it in chat, never repeat it in a summary or a log. When a form must show it, write it
+  into the destination file, not the reply.
+- Cloud Agent / iPhone: no access to the store; leave a placeholder.
+- The pre-commit check (`deploy/block_sensitive_files.sh`) keeps blocking staged text that matches a
+  codice fiscale.
+
 ## Files
 
 Do not open identity, tax, health, bank, or password files. Names and dates only.

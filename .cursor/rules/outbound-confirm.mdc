@@ -1,0 +1,15 @@
+---
+description: How Alessandro confirms outbound sends (PEC, email)
+alwaysApply: true
+---
+
+# Outbound send confirmation
+
+Applies to PEC, email, and any send on his behalf. Refines `cross-project-safety`.
+
+- Confirmation = one explicit sentence from Alessandro, in that turn, telling the agent to send (any wording, e.g. "invia le due PEC"). No fixed phrase or formula is required from him.
+- Before he says it, show what goes out: recipient, subject, attachments. A message that only approves a draft or says "ok" to something else is not a send order.
+- The `--confirm` string required by `mail_send.py` is an internal argument. The agent passes it only after his explicit send sentence.
+- Run each send command once. If the output is unclear or says "already sent", do not retry: check the outbox status and the mailbox receipts first.
+- After sending, verify with the read-only PEC/mail tools (acceptance and delivery receipts) and report the result.
+- Never send from an automation, a hook, or a draft status change without that sentence.

@@ -46,6 +46,13 @@ cd ~/Brain/second-brain && python3 scripts/intake_form.py set \
   number. Do not repeat the document text in chat. Never copy the file into a repo.
 - iCloud files that fail with errno 11 are not downloaded: run `brctl download <file>`, wait, retry.
 
+## Sensitive fields (codice fiscale and similar)
+
+Template fields with `"sensitive": true` are typed by Alessandro by hand in the form. The agent never
+extracts them from a document, never `set`s them (the command refuses), and never reads them back:
+`personal_facts.py` hides them. They live only in the local overlay (outside git, mode 600) and are
+left out of the inbox note and the sheets. A document that shows a codice fiscale does not change this.
+
 ## Cloud Agent / iPhone
 
 The Mac store is unreachable. List the extracted fields in chat so the next Mac session can `set` them.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mac only: 02:00 local — run backup_session in every project checkout under $HOME (implicit session close).
+# Mac only: 00:00 local (LaunchAgent) — backup_session in every project checkout under $HOME (implicit session close).
 set -euo pipefail
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
@@ -22,6 +22,11 @@ skipped=0
 
 while IFS= read -r gitdir; do
   root="$(dirname "$gitdir")"
+  pending_sync="${root}/deploy/nightly_pending_sync.sh"
+  if [[ -x "$pending_sync" ]]; then
+    log "PENDING_SYNC ${root}"
+    "$pending_sync" >>"$LOG" 2>&1 || log "WARN pending_sync failed ${root}"
+  fi
   script="${root}/deploy/backup_session.sh"
   if [[ ! -x "$script" ]]; then
     continue
@@ -37,9 +42,10 @@ done < <(
   find "$HOME_DIR" -maxdepth 4 -type d -name .git 2>/dev/null \
     | while read -r d; do
         rel="${d#$HOME_DIR/}"
-        case "$rel" in
-          Library/*|.Trash/*|*/node_modules/*|*/.cache/*) continue ;;
-        esac
+        [[ "$rel" == Library/* ]] && continue
+        [[ "$rel" == .Trash/* ]] && continue
+        [[ "$rel" == */node_modules/* ]] && continue
+        [[ "$rel" == */.cache/* ]] && continue
         echo "$d"
       done
 )

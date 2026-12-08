@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install LaunchAgent: every day at 02:00 local time, backup dirty project repos under $HOME.
+# Install LaunchAgent: every day at 00:00 local time, backup dirty project repos under $HOME.
 set -euo pipefail
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
@@ -33,7 +33,7 @@ cat >"$PLIST" <<PLIST
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
-    <integer>2</integer>
+    <integer>0</integer>
     <key>Minute</key>
     <integer>0</integer>
   </dict>
@@ -47,5 +47,5 @@ PLIST
 
 launchctl bootout "gui/$(id -u)/${LABEL}" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Installed ${PLIST} (daily 02:00 local time)."
+echo "Installed ${PLIST} (daily 00:00 local time)."
 echo "One-shot test: ${RUNNER}"

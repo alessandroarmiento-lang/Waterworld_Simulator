@@ -34,7 +34,8 @@ Never use Transparent for code-only work or when Light mode applies.
 
 1. `life/profile/core.md` (vault, Mac)
 2. Matching `.cursor/catalog/projects/<name>.md` and, if needed, one `links.md` skim
-3. Relevant `system/personal-data/` sheet(s)
+3. Relevant `system/personal-data/` sheet(s); on the Mac, `cd ~/Brain/second-brain && python3 scripts/personal_facts.py get|person|search|private`
+   reads sheets plus the local form overlay (full birth dates and other git-excluded values) in one call
 4. One `life/` or `work/` note when the task needs it
 5. `work/attention/current.md` for planning / “what next”
 6. Chat archive: **Mac only**, one `chat_archive.py search`, 1–3 keywords; never `cloud_safe: false` off the Mac

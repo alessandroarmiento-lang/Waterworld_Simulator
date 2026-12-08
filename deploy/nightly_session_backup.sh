@@ -16,6 +16,12 @@ log() { echo "$(ts)  $*" | tee -a "$LOG" >&2; }
 
 log "START nightly scan"
 
+CHAT_SYNC="$(dirname "$0")/chat_archive_sync.sh"
+if [[ -x "$CHAT_SYNC" ]]; then
+  log "CHAT_ARCHIVE sync"
+  "$CHAT_SYNC" >>"$LOG" 2>&1 || log "WARN chat archive sync failed"
+fi
+
 HOME_DIR="${HOME}"
 ran=0
 skipped=0
@@ -27,7 +33,10 @@ while IFS= read -r gitdir; do
     log "PENDING_SYNC ${root}"
     "$pending_sync" >>"$LOG" 2>&1 || log "WARN pending_sync failed ${root}"
   fi
-  script="${root}/deploy/backup_session.sh"
+  script="${root}/deploy/nightly_repo_close.sh"
+  if [[ ! -x "$script" ]]; then
+    script="${root}/deploy/backup_session.sh"
+  fi
   if [[ ! -x "$script" ]]; then
     continue
   fi

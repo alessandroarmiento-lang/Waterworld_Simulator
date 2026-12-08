@@ -1,0 +1,44 @@
+---
+description: Alessandro does not ask — agents MUST write macro pending to PENDING.md
+alwaysApply: true
+---
+
+# Auto-register in PENDING.md (mandatory)
+
+Alessandro **will not** say “metti in pending”. **You register** every macro that stays open. No reminder from him required.
+
+## When (same turn you notice it)
+
+- Error or fix **not** completed in this turn.
+- Multi-step work **paused** or “next time”.
+- Blocker, recurring failure, or “da sistemare”.
+- Turn would end with the theme **still open** for Alessandro.
+
+**Skip:** typo fixed now, trivial one-liner done in this turn, pure FYI.
+
+## Before you finish the turn (order)
+
+1. **Write `PENDING.md`** — required; chat track (B) is **not** enough alone.
+2. On Mac, prefer:
+   ```bash
+   python3 ~/cose_da_fare/scripts/register_pending.py \
+     --macro 'short-id' --project 'Name' --summary 'one line' \
+     --repo 'alessandroarmiento-lang/repo' --source-chat 'uuid-or-—' \
+     --cose-chat 'uuid-or-—' --archive 'path-or-—'
+   ```
+   Else edit `alessandroarmiento-lang/cose_da_fare` → `PENDING.md` **Open** (format in `cose-da-fare-registry.mdc`).
+3. Then `cose-da-fare-pending.mdc` (Cloud chat per macro) if it applies.
+4. One line in **this** chat: `Registrato in PENDING: \`macro-id\`` (no question to Alessandro).
+
+## Paths
+
+- Do not invent UUIDs. Use transcript path, chat metadata, or `—` until known.
+- On Mac after work: `python3 ~/cose_da_fare/scripts/daily_pending_digest.py` can fill **archive**; you may update the row next turn.
+
+## Cloud / iPhone
+
+No Mac path: still update `PENDING.md` on the `cose_da_fare` repo in Cloud (commit or land when done). Never skip because of device.
+
+## Done
+
+When resolved: check `[x]`, move to **Done (recent)** — same turn you close the macro.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mac only: 00:00 local (LaunchAgent) — backup_session in every project checkout under $HOME (implicit session close).
+# Mac only: 00:00 local (LaunchAgent) — git backup across home checkouts (does not close Cursor chats).
 set -euo pipefail
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
@@ -33,10 +33,7 @@ while IFS= read -r gitdir; do
     log "PENDING_SYNC ${root}"
     "$pending_sync" >>"$LOG" 2>&1 || log "WARN pending_sync failed ${root}"
   fi
-  script="${root}/deploy/nightly_repo_close.sh"
-  if [[ ! -x "$script" ]]; then
-    script="${root}/deploy/backup_session.sh"
-  fi
+  script="${root}/deploy/backup_session.sh"
   if [[ ! -x "$script" ]]; then
     continue
   fi

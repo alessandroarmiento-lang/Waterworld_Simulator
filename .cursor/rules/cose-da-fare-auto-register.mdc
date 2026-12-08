@@ -5,7 +5,9 @@ alwaysApply: true
 
 # Auto-register in PENDING.md (mandatory)
 
-Alessandro **will not** say “metti in pending”. **You register** every macro that stays open. No reminder from him required.
+**Default:** Alessandro often **will not** ask — **you register** every macro that stays open without a reminder from him.
+
+**Explicit:** He **may** say what to put in pending anytime (add, update, remove, rename macro, close). Do that **in the same turn**, same format in `PENDING.md`; his instruction **wins** over your guess.
 
 ## When (same turn you notice it)
 
@@ -28,7 +30,7 @@ Alessandro **will not** say “metti in pending”. **You register** every macro
    ```
    Else edit `alessandroarmiento-lang/cose_da_fare` → `PENDING.md` **Open** (format in `cose-da-fare-registry.mdc`).
 3. Then `cose-da-fare-pending.mdc` (Cloud chat per macro) if it applies.
-4. One line in **this** chat: `Registrato in PENDING: \`macro-id\`` (no question to Alessandro).
+4. One line in **this** chat: `Registrato in PENDING: \`macro-id\`` — or confirm his wording if he asked explicitly.
 
 ## Paths
 

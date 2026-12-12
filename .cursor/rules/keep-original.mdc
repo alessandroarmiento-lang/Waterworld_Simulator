@@ -1,0 +1,18 @@
+---
+description: Keep an untouched copy of any existing file until the task or the session is closed
+alwaysApply: true
+---
+
+# Tieni l'originale fino alla chiusura
+
+Prima di sovrascrivere, sostituire o cancellare un file che esiste già, tieni una copia intatta. Vale per ogni progetto e ogni tipo di file: PDF, Pages, foto, documenti, ricette, codice.
+
+## Come
+
+1. Alla prima modifica, copia il file in `.originali/` nella root del progetto, con lo stesso nome. Se la copia c'è già, non sovrascriverla: è il primo originale.
+2. `.originali/` sta nel `.gitignore`. Non committarla. Se il file è sensibile, la copia resta comunque fuori da git, come l'originale.
+3. La copia si tiene fino a quando il task è chiuso o la sessione è finita. Non cancellarla prima, anche se la versione nuova sembra a posto.
+4. Se la versione nuova non va, rimetti l'originale da quella copia.
+5. A task chiuso o a fine sessione, se la versione nuova è quella tenuta, la copia si può togliere.
+
+Non usare `/tmp` come unico posto: si svuota prima della fine della sessione.

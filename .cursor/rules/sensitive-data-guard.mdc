@@ -1,11 +1,23 @@
 ---
-description: Never open the sensitive-data volume and never commit sensitive files
+description: Keep sensitive data on the Mac, out of git and chat; allow a local Mac archive of identity, tax, and bank files
 alwaysApply: true
 ---
 
 # Sensitive data guard
 
-Sensitive data (identity, tax, health, bank, vehicle documents, passwords) stays on the Mac, encrypted, and out of git, chat, and catalog cards.
+Sensitive data (identity, tax, health, bank, vehicle documents, passwords) stays on the Mac and out of git, chat, and catalog cards.
+
+Approved by Alessandro on 2026-12-20: identity, tax, and bank files are scanned and archived on the Mac only. Preferred location is the USB hard disk when it is mounted. Passwords stay out.
+
+## Local archive (identity, tax, bank)
+
+- Mac agents may open identity, tax, and bank files to extract facts into the local archive.
+- Preferred store, when the USB hard disk is mounted: a folder on that disk, mode 700, files 600. Until that disk is mounted, use `~/Brain/index/sensitive/` (mode 700, files 600), outside every repo.
+- Health stays in `~/Brain/index/health/` under the Second Brain health exception.
+- Never commit, push, or copy archive contents into a repo, the catalog, the hub, or a public repo.
+- Never print values in chat, logs, commit messages, issues, PR text, or pending notes. Names and dates only.
+- Cloud Agent / iPhone: no access to the archive; leave a placeholder.
+- Passwords, PIN, KeePass databases, recovery codes, and `~/Documents/codici` stay unread.
 
 ## Volume
 
@@ -14,12 +26,11 @@ Convention, not yet created by Alessandro:
 - Disk image outside every Cursor workspace and outside Desktop and Documents (iCloud).
 - When mounted, the volume name is `DatiSensibili` (`/Volumes/DatiSensibili`).
 
-Never list, open, or read that volume or the image. Never ask for a value that belongs there. For a form that needs one, leave a placeholder; Alessandro fills it in by hand.
+If that volume exists, Mac agents may read it only to maintain the local archive above. Never ask for a value that belongs there in chat. For a form that needs one, write it into the destination file, not the reply.
 
 ## Exception: codice fiscale (approved by Alessandro, 2026-12-08)
 
-Applies to the codice fiscale of Alessandro and his family, and nothing else. IBAN, document numbers,
-passwords, health and bank data stay under the rules above.
+Applies to the codice fiscale of Alessandro and his family, and nothing else beyond the local archive above.
 
 - Where it lives: only the local intake-form overlay on the Mac (`~/Brain/index/intake-forms/`, mode 600,
   outside every repo). Not in git, sheets, catalog, inbox notes, commit messages, or public repos.
@@ -34,7 +45,7 @@ passwords, health and bank data stay under the rules above.
 
 ## Files
 
-Do not open identity, tax, health, bank, or password files. Names and dates only.
+Do not open password files. Names and dates only.
 
 Do not stage or commit:
 

@@ -68,6 +68,8 @@ Prefer facts over binary copies when facts are enough (a photo of a box → mode
 - Update the existing field or note; do not create duplicates.
 - Identity, tax, health, bank, passwords: never in git, catalog, public repo, or chat summary.
   Only the local store the vault names for that type, and only on the Mac.
+  Identity, tax, and bank facts go to the local archive in `sensitive-data-guard`
+  (USB hard disk when mounted, otherwise `~/Brain/index/sensitive/`). Passwords stay out.
 - Health / clinical values: **out of scope for this rule** except under the Second Brain health
   exception, writing only to `~/Brain/index/health/` on the Mac. Do not put them in `life/`,
   catalog, or personal-data sheets that sync. Point him to the doctor for anything clinical.

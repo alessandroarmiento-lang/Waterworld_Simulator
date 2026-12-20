@@ -21,7 +21,8 @@ Applies to any agent running on the Mac (local Cursor agent or self-hosted worke
 
 ## Never
 - `sudo`, or any change to system files, system settings, security features (FileVault, Gatekeeper, firewall), or other users' data.
-- Opening the sensitive-data volume, or reading the contents of identity, tax, health, bank, or password files. Work from names and dates only.
+- Reading password files, KeePass databases, recovery codes, or `~/Documents/codici`. Work from names and dates only.
+- Identity, tax, health, and bank files: Mac agents may read them only to write the local archive named in `sensitive-data-guard`. Never copy values into chat, git, or the catalog.
 - Keychain, browser profiles and saved passwords, mail and message contents.
 - Destructive commands outside staging: `rm -rf`, `git push --force`, disk formatting.
 - Running scripts piped from the network (`curl | sh`) or from untrusted content.

@@ -34,5 +34,11 @@ No cloud model on mail content. Local Ollama only: truncated input, at most two 
 Queued items stay in `~/Brain/index/mail/review/` until a Mac agent session writes the vault.
 Alessandro sees the queue in the daily digest.
 
+## Mac session start
+On the first Mac turn of a session, if `~/Brain/index/mail/review/` has items with status `queued`, drain the queue without waiting to be asked.
+Register purchases per `system/PURCHASES.md` (no duplicates). Write durable non-sensitive facts per `fact-capture`.
+Mark each handled item `processed` in the queue JSON and in `state.json` so the scan does not propose it again.
+Cloud or iPhone: do not drain; say a Mac session is needed.
+
 ## Devices
 Mac: run the scripts. Cloud or iPhone: read-only if the same secrets exist; otherwise say a Mac session is needed.
